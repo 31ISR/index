@@ -1,5 +1,7 @@
-# 31ИСР
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/8fe8cb7d-cea4-4d8a-9ce9-40489a650e5f" /># 31ИСР
 
+https://play.myquiz.ru/p/01119501                
+                        
 ## Инструкция
 
 1. Заходите на студак, папка Tech/SOFT

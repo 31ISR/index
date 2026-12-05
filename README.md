@@ -1,5 +1,44 @@
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/8fe8cb7d-cea4-4d8a-9ce9-40489a650e5f" /># 31ИСР
 
+```
+router.get('/', (req, res) => {
+  const projects = db
+    .prepare('SELECT * FROM projects ORDER BY id')
+    .all()
+  res.json(projects)
+})
+
+router.post('/', (req, res) => {
+  const title = String(req.body?.title ?? '').trim()
+  if (!title) return res.status(400).json({ error: 'title обязателен' })
+
+  const result = db.prepare('INSERT INTO projects (title) VALUES (?)').run(title)
+  const project = db.prepare('SELECT * FROM projects WHERE id = ?').get(result.lastInsertRowid)
+  res.status(201).json(project)
+})
+
+router.get('/:id', (req, res) => {
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: 'id должен быть положительным' })
+  }
+
+  const project = db.prepare('SELECT * FROM projects WHERE id = ?').get(id)
+  if (!project) return res.status(404).json({ error: 'Проект не найден' })
+  res.json(project)
+})
+
+router.delete('/:id', (req, res) => {
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: 'id должен быть положительным' })
+  }
+
+  const result = db.prepare('DELETE FROM projects WHERE id = ?').run(id)
+  if (result.changes === 0) return res.status(404).json({ error: 'Проект не найден' })
+  res.status(204).end()
+})
+```
 https://play.myquiz.ru/p/01119501                
                         
 ## Инструкция

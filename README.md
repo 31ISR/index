@@ -242,3 +242,4 @@ _об этом будет сигнализировать галочки у по�
 - [MDN - официальная документация HTML/CSS/JS](https://developer.mozilla.org/ru/docs/Web/)
 - [Дока - более практическая документация](https://doka.guide/)
 - [Git шпаргалка](https://github.com/cyberspacedk/Git-commands)
+- [Bruno](https://github.com/usebruno/bruno/releases) _Качайте портативный `exe`, например `bruno_4.4.0_x64_win.exe`_

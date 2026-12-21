@@ -1,4 +1,5 @@
 ## Инструкция
+<img width="293" height="306" alt="image" src="https://github.com/user-attachments/assets/2c9bf062-c28b-444f-b0f5-597d48dae913" />
 
 [Jitsi](https://meet.jit.si/32isr)
 [Телемост](https://telemost.yandex.ru/j/22268504076328)
